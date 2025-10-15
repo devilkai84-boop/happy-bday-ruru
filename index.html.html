@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>For Ruru 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Initial dark overlay */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.95) 100%);
+            z-index: 10000;
+            transition: opacity 1s ease;
+        }
+
+        .intro-overlay.hide {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Cake Container */
+        .cake-intro {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10001;
+            text-align: center;
+            transition: all 1s ease;
+        }
+
+        .cake-intro.hide {
+            opacity: 0;
+            transform: translate(-50%, -100px) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Realistic Birthday Cake */
+        .cake-container {
+            position: relative;
+            width: 250px;
+            height: 280px;
+            margin: 0 auto;
+            transform: scale(0.9);
+            animation: cakeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% { transform: scale(0.9) translateY(0); }
+            50% { transform: scale(0.9) translateY(-10px); }
+        }
+
+        /* Cake Plate */
+        .cake-plate {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 280px;
+            height: 30px;
+            background: linear-gradient(to bottom, #E8E8E8 0%, #D0D0D0 100%);
+            border-radius: 50%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Bottom Layer */
+        .cake-bottom {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 220px;
+            height: 80px;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 50%, #8B4513 100%);
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 -5px 10px rgba(0,0,0,0.2),
+                0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Chocolate drip on bottom layer */
+        .cake-bottom::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(to bottom, #4a2817 0%, transparent 100%);
+            border-radius: 50% 50% 0 0;
+            opacity: 0.6;
+        }
+
+        /* Middle Layer */
+        .cake-middle {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 70px;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FF69B4 50%, #FFB6C1 100%);
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 -5px 10px rgba(0,0,0,0.1),
+                0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Strawberry decoration on middle */
+        .strawberry {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: radial-gradient(circle, #FF1744 0%, #D50000 100%);
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(45deg);
+            top: 50%;
+            box-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .strawberry:nth-child(1) { left: 20px; }
+        .strawberry:nth-child(2) { left: 50px; }
+        .strawberry:nth-child(3) { right: 50px; }
+        .strawberry:nth-child(4) { right: 20px; }
+
+        /* Top Layer */
+        .cake-top {
+            position: absolute;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 60px;
+            background: linear-gradient(135deg, #FFFACD 0%, #FFE4B5 50%, #FFFACD 100%);
+            border-radius: 10px;
+            box-shadow: 
+                inset 0 -5px 10px rgba(0,0,0,0.1),
+                0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Cream swirls */
+        .cream-decoration {
+            position: absolute;
+            width: 100%;
+            height: 15px;
+            top: -8px;
+            left: 0;
+            background: repeating-linear-gradient(
+                90deg,
+                #FFF,
+                #FFF 10px,
+                #FFF0F5 10px,
+                #FFF0F5 20px
+            );
+            border-radius: 50% 50% 0 0;
+            opacity: 0.9;
+        }
+
+        /* Candles on top */
+        .candles-holder {
+            position: absolute;
+            bottom: 195px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        .candle {
+            position: relative;
+            width: 12px;
+            height: 35px;
+            background: linear-gradient(
+                180deg,
+                #FFE4E1 0%,
+                #FFC0CB 50%,
+                #FFB6C1 100%
+            );
+            border-radius: 5px 5px 2px 2px;
+            box-shadow: 
+                inset -2px 0 4px rgba(0,0,0,0.1),
+                0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Candle stripes */
+        .candle::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                180deg,
+                transparent,
+                transparent 5px,
+                rgba(255,255,255,0.3) 5px,
+                rgba(255,255,255,0.3) 7px
+            );
+            border-radius: 5px 5px 2px 2px;
+        }
+
+        /* Flame */
+        .flame {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25px;
+            height: 30px;
+            background: radial-gradient(
+                ellipse at bottom,
+                #FFF 0%,
+                #FFEB3B 20%,
+                #FFC107 40%,
+                #FF9800 60%,
+                #FF5722 80%,
+                transparent 100%
+            );
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.5s infinite alternate;
+            filter: blur(1px);
+            box-shadow: 
+                0 -10px 20px #FFA500,
+                0 -20px 40px #FF6347;
+            transition: all 0.5s ease;
+        }
+
+        /* Inner flame */
+        .flame::before {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background: radial-gradient(ellipse, #FFF 0%, #FFD700 60%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(0.5px);
+        }
+
+        .flame.blown {
+            height: 0;
+            opacity: 0;
+            box-shadow: none;
+        }
+
+        /* Smoke */
+        .smoke {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .smoke::before,
+        .smoke::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(200,200,200,0.8) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .smoke::before {
+            left: 5px;
+        }
+
+        .smoke::after {
+            right: 5px;
+            animation-delay: 0.2s;
+        }
+
+        .smoke.show {
+            animation: smokeRise 2s ease-out forwards;
+        }
+
+        .smoke.show::before,
+        .smoke.show::after {
+            animation: smokePuff 2s ease-out forwards;
+        }
+
+        @keyframes flicker {
+            0% { 
+                transform: translateX(-50%) scale(1) rotate(-2deg);
+                filter: blur(1px) brightness(1);
+            }
+            100% { 
+                transform: translateX(-50%) scale(1.05) rotate(2deg);
+                filter: blur(1.2px) brightness(1.1);
+            }
+        }
+
+        @keyframes smokeRise {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(0);
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-60px);
+            }
+        }
+
+        @keyframes smokePuff {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Wish text */
+        .wish-text {
+            margin-top: 40px;
+            color: white;
+            font-size: 1.3em;
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Main container - hidden initially */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,192L48,197.3C96,203,192,213,288,229.3C384,245,480,267,576,250.7C672,235,768,181,864,181.3C960,181,1056,235,1152,234.7C1248,235,1344,181,1392,154.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        body.show-bg::before {
+            opacity: 0.3;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .header.show {
+            animation: fadeInDown 1s ease-out forwards;
+        }
+
+        h1 {
+            color: white;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Envelope Container */
+        .envelope-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            perspective: 1000px;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .envelope-container.show {
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        /* Envelope Styles */
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            cursor: pointer;
+            transition: transform 0.6s;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #f8e5e5 0%, #ffd4d4 100%);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, #ffb8b8 0%, #ff9999 100%);
+            border-radius: 10px 10px 0 0;
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 3;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .letter {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            width: 90%;
+            background: white;
+            padding: 35px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            opacity: 0;
+            z-index: 2;
+            max-height: 450px;
+            overflow-y: auto;
+            transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope.opened .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope.opened .letter {
+            transform: translateX(-50%) translateY(-60px);
+            opacity: 1;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff9999;
+            color: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: none;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+
+        .envelope.opened .close-btn {
+            display: block;
+        }
+
+        /* Secret message */
+        .secret {
+            margin: 60px auto;
+            max-width: 500px;
+            text-align: center;
+            padding: 25px 15px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .secret.show {
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .secret p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.9em;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            padding: 0 20px;
+        }
+
+        /* Guitar Section */
+        .guitar-section {
+            text-align: center;
+            margin: 80px auto 40px;
+            padding: 40px 15px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .guitar-section.show {
+            animation: fadeInUp 1s ease-out 0.9s forwards;
+        }
+
+        .guitar-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        /* Guitar Strings - PRECISE POSITIONING */
+        .guitar-strings {
+            position: absolute;
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 320px;
+            pointer-events: none;
+        }
+
+        .guitar-string {
+            position: absolute;
+            width: 2px;
+            height: 315px;
+            cursor: pointer;
+            pointer-events: all;
+            transition: all 0.1s;
+            padding: 0 8px;
+            margin-left: -8px;
+            background-clip: content-box;
+        }
+
+        /* Exact string positions matching the SVG */
+        .guitar-string:nth-child(1) { left: 85px; }
+        .guitar-string:nth-child(2) { left: 92px; }
+        .guitar-string:nth-child(3) { left: 100px; }
+        .guitar-string:nth-child(4) { left: 108px; }
+        .guitar-string:nth-child(5) { left: 115px; }
+        .guitar-string:nth-child(6) { left: 122px; }
+
+        .guitar-string:hover {
+            background-color: rgba(255,255,255,0.5);
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        .guitar-string.vibrating {
+            animation: stringVibrate 0.5s ease-out;
+            background-color: rgba(255,255,255,0.7);
+        }
+
+        @keyframes stringVibrate {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-1px); }
+            40% { transform: translateX(1px); }
+            60% { transform: translateX(-0.5px); }
+            80% { transform: translateX(0.5px); }
+        }
+
+        .music-notes {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 30px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .music-notes.playing {
+            animation: floatNotes 2s ease-out;
+        }
+
+        /* Other styles */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .audio-control.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 1.8em;
+            animation: float 15s infinite linear;
+            pointer-events: none;
+            opacity: 0;
+            z-index: 0;
+            transition: opacity 2s ease;
+        }
+
+        .floating-emoji.show {
+            opacity: 0.25;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatNotes {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(0) scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(-50px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-100px) scale(0.8);
+            }
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh) rotate(0deg); }
+            to { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .cake-container {
+                transform: scale(0.7);
+            }
+            .guitar-strings {
+                width: 160px;
+            }
+            .guitar-string:nth-child(1) { left: 68px; }
+            .guitar-string:nth-child(2) { left: 74px; }
+            .guitar-string:nth-child(3) { left: 80px; }
+            .guitar-string:nth-child(4) { left: 86px; }
+            .guitar-string:nth-child(5) { left: 92px; }
+            .guitar-string:nth-child(6) { left: 98px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro with Beautiful Cake -->
+    <div class="intro-overlay" id="introOverlay"></div>
+    <div class="cake-intro" id="cakeIntro">
+        <div class="cake-container">
+            <div class="cake-plate"></div>
+            <div class="cake-bottom"></div>
+            <div class="cake-middle">
+                <div class="strawberry"></div>
+                <div class="strawberry"></div>
+                <div class="strawberry"></div>
+                <div class="strawberry"></div>
+            </div>
+            <div class="cake-top">
+                <div class="cream-decoration"></div>
+            </div>
+            <div class="candles-holder">
+                <div class="candle">
+                    <div class="flame" id="flame1"></div>
+                    <div class="smoke" id="smoke1"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame" id="flame2"></div>
+                    <div class="smoke" id="smoke2"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame" id="flame3"></div>
+                    <div class="smoke" id="smoke3"></div>
+                </div>
+                <div class="candle">
+                    <div class="flame" id="flame4"></div>
+                    <div class="smoke" id="smoke4"></div>
+                </div>
+            </div>
+        </div>
+        <div class="wish-text">Make a wish... 🌟</div>
+    </div>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audioControl">
+        <span id="audioIcon">🎵</span>
+    </div>
+
+    <!-- Floating decorations -->
+    <div class="floating-emoji" style="left: 10%; animation-delay: 0s;">🎈</div>
+    <div class="floating-emoji" style="left: 30%; animation-delay: 3s;">🎉</div>
+    <div class="floating-emoji" style="left: 50%; animation-delay: 6s;">🎂</div>
+    <div class="floating-emoji" style="left: 70%; animation-delay: 9s;">🎁</div>
+    <div class="floating-emoji" style="left: 90%; animation-delay: 12s;">✨</div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContainer">
+        <div class="header" id="header">
+            <div class="sparkles">✨ ✨ ✨</div>
+            <h1>Happy Birthday, Ruru</h1>
+            <div style="font-size: 3em; animation: bounce 2s infinite;">🎂</div>
+        </div>
+
+        <div class="envelope-container" id="envelopeContainer">
+            <div class="envelope" id="envelope">
+                <div class="envelope-wrapper">
+                    <div class="envelope-body"></div>
+                    <div class="envelope-flap"></div>
+                    <button class="close-btn" id="closeBtn">×</button>
+                    <div class="letter">
+                        <p>Yo, I didn't forget your birthday, and I know this is a little too cheesy for my taste from the stuff I usually do.</p>
+                        
+                        <p>But I wanted to try something new, something weird this time. So here it is — hey, happy birthday.</p>
+                        
+                        <p>I know I'm a little late and you've already got a lot of wishes from many people, but I really didn't want you to mix with the noise of random posts and stories. That's not my thing.</p>
+                        
+                        <p>So I waited for the right moment to wish you a real, meaningful happy birthday.</p>
+                        
+                        <p>I know these days we don't talk as much now; it's been quite a while since we last talked. We both have our own things going on, sometimes you're busy, sometimes I am, and sometimes we just drift.</p>
+                        
+                        <p>Still, I want to say happy birthday in a way that matters — I don't want it to be just another day. I want your life itself to feel happy, not just a day, not just a wish. People may have given you a lot of "happy birthdays," but I'm wishing you a happy, welcoming life instead.</p>
+                        
+                        <p style="text-align: center; margin-top: 25px; font-style: normal;">
+                            <strong>— With genuine wishes 💜</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="click-hint" id="clickHint">📧 Tap the envelope to open</div>
+        </div>
+
+        <div class="secret" id="secret">
+            <p>Don't share this with anyone. I'm warning you — don't share this with anyone. Okay?</p>
+        </div>
+
+        <div class="guitar-section" id="guitarSection">
+            <div class="guitar-wrapper">
+                <div class="music-notes" id="musicNotes">♪ ♫ ♬</div>
+                
+                <!-- SVG Guitar -->
+                <svg class="guitar-svg" viewBox="0 0 200 400" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="woodGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#8B4513;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#A0522D;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#6B3410;stop-opacity:1" />
+                        </linearGradient>
+                        <radialGradient id="soundHole">
+                            <stop offset="0%" style="stop-color:#000000;stop-opacity:0.8" />
+                            <stop offset="100%" style="stop-color:#2c1810;stop-opacity:1" />
+                        </radialGradient>
+                    </defs>
+                    
+                    <rect x="85" y="20" width="30" height="150" fill="#4a2c17" stroke="#2c1810" stroke-width="1"/>
+                    <path d="M 80 20 L 85 0 L 115 0 L 120 20 Z" fill="#3d2418" stroke="#2c1810" stroke-width="1"/>
+                    <circle cx="90" cy="10" r="3" fill="#silver"/>
+                    <circle cx="100" cy="5" r="3" fill="#silver"/>
+                    <circle cx="110" cy="10" r="3" fill="#silver"/>
+                    <ellipse cx="100" cy="280" rx="85" ry="100" fill="url(#woodGradient)" stroke="#2c1810" stroke-width="2"/>
+                    <ellipse cx="100" cy="220" rx="65" ry="45" fill="url(#woodGradient)"/>
+                    <circle cx="100" cy="250" r="30" fill="url(#soundHole)"/>
+                    <circle cx="100" cy="250" r="32" fill="none" stroke="#8B4513" stroke-width="2"/>
+                    <circle cx="100" cy="250" r="35" fill="none" stroke="#654321" stroke-width="1"/>
+                    <rect x="70" y="320" width="60" height="8" rx="2" fill="#2c1810"/>
+                    <line x1="85" y1="10" x2="85" y2="325" stroke="#C0C0C0" stroke-width="0.5" opacity="0.8"/>
+                    <line x1="92" y1="8" x2="92" y2="325" stroke="#C0C0C0" stroke-width="0.7" opacity="0.8"/>
+                    <line x1="100" y1="5" x2="100" y2="325" stroke="#C0C0C0" stroke-width="0.9" opacity="0.8"/>
+                    <line x1="108" y1="8" x2="108" y2="325" stroke="#C0C0C0" stroke-width="1" opacity="0.8"/>
+                    <line x1="115" y1="10" x2="115" y2="325" stroke="#C0C0C0" stroke-width="1.2" opacity="0.8"/>
+                    <line x1="122" y1="12" x2="122" y2="325" stroke="#C0C0C0" stroke-width="1.4" opacity="0.8"/>
+                    <circle cx="100" cy="80" r="2" fill="#fff" opacity="0.6"/>
+                    <circle cx="100" cy="120" r="2" fill="#fff" opacity="0.6"/>
+                </svg>
+
+                <!-- Precise String Areas -->
+                <div class="guitar-strings">
+                    <div class="guitar-string" data-note="82.41"></div>
+                    <div class="guitar-string" data-note="110.00"></div>
+                    <div class="guitar-string" data-note="146.83"></div>
+                    <div class="guitar-string" data-note="196.00"></div>
+                    <div class="guitar-string" data-note="246.94"></div>
+                    <div class="guitar-string" data-note="329.63"></div>
+                </div>
+            </div>
+            <p class="guitar-text">🎸 Hover over or touch the strings to play</p>
+        </div>
+    </div>
+
+    <script>
+        // Cake and intro sequence
+        function startIntroSequence() {
+            setTimeout(() => {
+                playBlowSound();
+                
+                const flames = ['flame1', 'flame2', 'flame3', 'flame4'];
+                const smokes = ['smoke1', 'smoke2', 'smoke3', 'smoke4'];
+                
+                flames.forEach((flame, index) => {
+                    setTimeout(() => {
+                        document.getElementById(flame).classList.add('blown');
+                        document.getElementById(smokes[index]).classList.add('show');
+                    }, index * 100);
+                });
+
+                setTimeout(() => {
+                    document.getElementById('cakeIntro').classList.add('hide');
+                    document.getElementById('introOverlay').classList.add('hide');
+                    
+                    setTimeout(() => {
+                        document.body.classList.add('show-bg');
+                        document.getElementById('mainContainer').classList.add('show');
+                        document.getElementById('header').classList.add('show');
+                        document.getElementById('envelopeContainer').classList.add('show');
+                        document.getElementById('secret').classList.add('show');
+                        document.getElementById('guitarSection').classList.add('show');
+                        document.getElementById('clickHint').classList.add('show');
+                        document.getElementById('audioControl').classList.add('show');
+                        
+                        document.querySelectorAll('.floating-emoji').forEach(emoji => {
+                            emoji.classList.add('show');
+                        });
+                        
+                        initAudio();
+                        startBackgroundMusic();
+                    }, 500);
+                }, 1500);
+            }, 4000);
+        }
+
+        // Audio
+        let audioContext;
+        let isMusicPlaying = false;
+
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playBlowSound() {
+            initAudio();
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            const filter = audioContext.createBiquadFilter();
+            
+            osc.type = 'sawtooth';
+            osc.frequency.value = 100;
+            filter.type = 'lowpass';
+            filter.frequency.value = 500;
+            
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.5);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 0.5);
+        }
+
+        function startBackgroundMusic() {
+            if (!audioContext || isMusicPlaying) return;
+            isMusicPlaying = true;
+            
+            const playLoop = () => {
+                if (!isMusicPlaying) return;
+                
+                const now = audioContext.currentTime;
+                
+                [130.81, 164.81, 196.00, 261.63].forEach(freq => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.03, now + 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 3);
+                    
+                    osc.start(now);
+                    osc.stop(now + 3);
+                });
+                
+                setTimeout(playLoop, 6000);
+            };
+            
+            playLoop();
+        }
+
+        function playStringNote(frequency, element) {
+            initAudio();
+            
+            element.classList.add('vibrating');
+            setTimeout(() => {
+                element.classList.remove('vibrating');
+            }, 500);
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            const filter = audioContext.createBiquadFilter();
+            
+            osc.type = 'triangle';
+            osc.frequency.value = frequency;
+            filter.type = 'lowpass';
+            filter.frequency.value = 2000;
+            
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 1.5);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 1.5);
+
+            const musicNotes = document.getElementById('musicNotes');
+            musicNotes.classList.remove('playing');
+            void musicNotes.offsetWidth;
+            musicNotes.classList.add('playing');
+        }
+
+        // Envelope
+        const envelope = document.getElementById('envelope');
+        const closeBtn = document.getElementById('closeBtn');
+        
+        envelope.addEventListener('click', function(e) {
+            if (e.target.id === 'closeBtn') return;
+            this.classList.add('opened');
+            createConfetti();
+        });
+
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            envelope.classList.remove('opened');
+        });
+
+        // Guitar strings - ONLY on strings
+        document.querySelectorAll('.guitar-string').forEach(string => {
+            string.addEventListener('mouseenter', function() {
+                const frequency = parseFloat(this.getAttribute('data-note'));
+                playStringNote(frequency, this);
+            });
+            
+            string.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                const frequency = parseFloat(this.getAttribute('data-note'));
+                playStringNote(frequency, this);
+            });
+        });
+
+        // Audio control
+        document.getElementById('audioControl').addEventListener('click', function() {
+            isMusicPlaying = !isMusicPlaying;
+            document.getElementById('audioIcon').textContent = isMusicPlaying ? '🎵' : '🔇';
+            if (isMusicPlaying) startBackgroundMusic();
+        });
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = `confettiFall ${2 + Math.random()}s linear`;
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+
+        window.addEventListener('load', startIntroSequence);
+    </script>
+</body>
+</html>
